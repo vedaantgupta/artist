@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=1024">
     <title>Portfolio | Vedaant Gupta Art</title>
 
     <!-- Google Fonts -->
@@ -491,6 +491,8 @@
         }
 
         /* Header responsiveness */
+        /* Disabled layout overrides under 992px to keep side-by-side layout and expanded navbar as requested */
+        /*
         @media (max-width: 992px) {
             .header-content {
                 flex-direction: column-reverse;
@@ -515,6 +517,20 @@
             #header-logo-img {
                 width: 280px;
                 height: 280px;
+            }
+        }
+        */
+
+        /* Fix background image and circular profile picture stretching on mobile portrait aspect ratios */
+        @media (orientation: portrait) {
+            .hero-header {
+                min-height: auto !important;
+                padding-bottom: 80px !important;
+            }
+
+            .header-content {
+                padding-top: 80px !important; /* Increased gap to prevent congestion between text and nav bar */
+                padding-bottom: 40px !important;
             }
         }
 

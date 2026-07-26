@@ -392,6 +392,8 @@ body {
     }
 
     /* Media queries for responsiveness */
+    /* Disabled layout overrides under 992px to keep side-by-side layout and expanded navbar as requested */
+    /*
     @media (max-width: 992px) {
         .header-content {
             flex-direction: column-reverse;
@@ -416,6 +418,20 @@ body {
         #header-logo-img {
             width: 280px;
             height: 280px;
+        }
+    }
+    */
+
+    /* Fix background image and circular profile picture stretching on mobile portrait aspect ratios */
+    @media (orientation: portrait) {
+        .hero-header {
+            min-height: auto !important;
+            padding-bottom: 80px !important;
+        }
+
+        .header-content {
+            padding-top: 80px !important; /* Increased gap to prevent congestion between text and nav bar */
+            padding-bottom: 40px !important;
         }
     }
 
@@ -2325,11 +2341,13 @@ footer {
         z-index: 2;
     }
 
+    /*
     @media (max-width: 1100px) {
         .about-grid-wrapper {
             grid-template-columns: 1fr;
         }
     }
+    */
 
     /* Perfectly Balanced Luminous Glass Profile Card */
     .artist-profile-card {
@@ -2535,8 +2553,8 @@ footer {
     }
 
     .services-pills-wrap {
-        display: flex;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         gap: 12px;
         margin-top: 12px;
     }
@@ -2545,13 +2563,21 @@ footer {
         background: rgba(0, 170, 255, 0.12);
         border: 1px solid rgba(0, 255, 213, 0.35);
         color: #f1f5f9;
-        padding: 9px 20px;
+        padding: 10px 16px;
         border-radius: 25px;
-        font-size: 0.92rem;
+        font-size: 0.9rem;
         font-weight: 600;
         backdrop-filter: blur(10px);
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
         transition: all 0.3s ease;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .service-pill:hover {
@@ -2565,15 +2591,70 @@ footer {
 
     /* Multi-Device Responsiveness Media Queries */
     @media (max-width: 1100px) {
+        /* Keep side-by-side layout but make it more compact and elegant for mobile/portrait viewports */
         .about-grid-wrapper {
-            grid-template-columns: 1fr;
-            gap: 35px;
+            grid-template-columns: 280px 1fr !important;
+            gap: 30px !important;
         }
 
         .artist-profile-card {
-            position: static;
-            max-width: 500px;
-            margin: 0 auto;
+            padding: 30px 20px !important;
+            border-radius: 22px !important;
+            position: relative !important;
+            top: auto !important;
+        }
+
+        .artist-avatar-wrapper {
+            width: 180px !important;
+            height: 180px !important;
+            margin: 0 auto 16px !important;
+        }
+
+        .artist-card-name {
+            font-size: 1.4rem !important;
+        }
+
+        .artist-card-role {
+            font-size: 0.85rem !important;
+            margin-bottom: 10px !important;
+        }
+
+        .artist-location-pill {
+            padding: 6px 12px !important;
+            font-size: 0.8rem !important;
+            margin-bottom: 20px !important;
+        }
+
+        .artist-card-cta {
+            padding: 12px 16px !important;
+            font-size: 0.9rem !important;
+            border-radius: 25px !important;
+        }
+
+        /* Keep stats cards in a balanced 3-column row on mobile */
+        .about-stats-grid {
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 15px !important;
+        }
+
+        .stat-card {
+            padding: 20px 12px !important;
+            border-radius: 16px !important;
+        }
+
+        .stat-card-number {
+            font-size: 1.8rem !important;
+            justify-content: center !important;
+        }
+
+        .stat-card-title {
+            font-size: 0.9rem !important;
+            text-align: center !important;
+        }
+
+        .stat-card-desc {
+            font-size: 0.8rem !important;
+            text-align: center !important;
         }
     }
 
@@ -2619,13 +2700,14 @@ footer {
         }
 
         .services-pills-wrap {
-            justify-content: center;
+            grid-template-columns: repeat(2, 1fr); /* Always 2 per row on mobile */
             gap: 8px;
         }
 
         .service-pill {
-            font-size: 0.85rem;
-            padding: 8px 14px;
+            font-size: 0.82rem;
+            padding: 8px 10px;
+            white-space: normal;
         }
 
         .about-stats-grid {
@@ -2695,7 +2777,19 @@ footer {
         }
 
         .about-stats-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: repeat(3, 1fr) !important; /* Keep 3-col stats even at 480px */
+            gap: 10px !important;
+        }
+
+        .services-pills-wrap {
+            grid-template-columns: repeat(2, 1fr); /* 2 pills per row enforced */
+            gap: 8px;
+        }
+
+        .service-pill {
+            font-size: 0.78rem;
+            padding: 7px 8px;
+            white-space: normal;
         }
     }
 
